@@ -1,0 +1,11 @@
+# Carpetas de compilación y configuración local de Visual Studio
+bin/
+obj/
+.vs/
+
+# Archivos de usuario de Visual Studio
+*.user
+*.suo
+
+# Resultados de pruebas
+TestResults/
