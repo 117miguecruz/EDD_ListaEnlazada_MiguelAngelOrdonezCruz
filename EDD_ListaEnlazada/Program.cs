@@ -1,7 +1,12 @@
-﻿internal class Program
+﻿using EDD_ListaEnlazada;
+
+internal class Program
 {
     private static void Main(string[] args)
     {
-        Console.WriteLine("Hello, World!");
+        Nodo primero = new Nodo(10);
+        primero.Siguiente = new Nodo(20);
+
+        Console.WriteLine($"{primero.Dato} -> {primero.Siguiente.Dato}");
     }
 }
