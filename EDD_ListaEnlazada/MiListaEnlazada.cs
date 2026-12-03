@@ -158,5 +158,62 @@ namespace EDD_ListaEnlazada
 
             return actual;
         }
+
+        // Método EsPar
+        public bool EsPar(int numero)
+        {
+            return numero % 2 == 0;
+        }
+
+        // Método EsPrimo
+        public bool EsPrimo(int numero)
+        {
+            if (numero < 2)
+                return false;
+
+            if (numero == 2)
+                return true;
+
+            if (numero % 2 == 0)
+                return false;
+
+            for (long i = 3; i * i <= numero; i += 2)
+            {
+                if (numero % i == 0)
+                return false;
+            }
+            return true;
+        }
+
+        // Devuelve una lista nueva solo con los números pares
+        public MiListaEnlazada ObtenerPares()
+        {
+            MiListaEnlazada pares = new MiListaEnlazada();
+            Nodo? actual = _inicio;
+
+            while (actual != null)
+            {
+                if (EsPar(actual.Dato))
+                    pares.Agregar(actual.Dato);
+                actual = actual.Siguiente;
+            }
+            return pares;
+        }
+
+        // Devuelve una lista nueva solo con los números primos
+        public MiListaEnlazada ObtenerPrimos()
+        {
+            MiListaEnlazada primos = new MiListaEnlazada();
+            Nodo? actual = _inicio;
+
+            while (actual != null)
+            {
+                if (EsPrimo(actual.Dato))
+                    primos.Agregar(actual.Dato);
+                actual = actual.Siguiente;
+            }
+            return primos;
+
+        }
     }
 }

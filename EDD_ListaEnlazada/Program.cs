@@ -4,6 +4,7 @@ internal class Program
 {
     private static void Main(string[] args)
     {
+        // Operaciones básicas
         MiListaEnlazada lista = new MiListaEnlazada();
 
         lista.Agregar(10);
@@ -24,5 +25,18 @@ internal class Program
         Console.WriteLine("Eliminar posición 0: " + lista);
 
         Console.WriteLine("Cantidad: " + lista.Cantidad);
+
+        // Análisis numérico
+        MiListaEnlazada numeros = new MiListaEnlazada();
+        for (int i = 1; i <= 10; i++)
+            numeros.Agregar(i);
+
+        Console.WriteLine();
+        Console.WriteLine("Lista de prueba: " + numeros);
+        Console.WriteLine("Pares: " + numeros.ObtenerPares());
+        Console.WriteLine("Primos: " + numeros.ObtenerPrimos());
+        Console.WriteLine("¿7 es par? " + numeros.EsPar(7));
+        Console.WriteLine("¿13 es primo? " + numeros.EsPrimo(13));
+        Console.WriteLine("¿1 es primo? " + numeros.EsPrimo(1));
     }
 }
