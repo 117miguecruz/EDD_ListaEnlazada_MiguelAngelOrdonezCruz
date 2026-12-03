@@ -1,0 +1,162 @@
+﻿using System.Text;
+
+namespace EDD_ListaEnlazada
+{
+    public class MiListaEnlazada
+    {
+        private Nodo? _inicio;
+        private Nodo? _fin;
+        private int _cantidad;
+
+        public bool EstaVacia => _cantidad == 0;
+        public int Cantidad => _cantidad;
+
+        // Inserta al final
+        public void Agregar(int dato)
+        {
+            Nodo nuevo = new Nodo(dato);
+
+            if (_inicio == null)
+            {
+                _inicio = nuevo;
+                _fin = nuevo;
+            }
+            else
+            {
+                _fin!.Siguiente = nuevo;
+                _fin = nuevo;
+            }
+            _cantidad++;
+        }
+
+        // Inserta en una posición
+        public bool Insertar(int posicion, int dato)
+        {
+            if (posicion < 0 || posicion > _cantidad)
+                return false;
+
+            if (posicion == _cantidad)
+            {
+                Agregar(dato);
+                return true;
+            }
+
+            Nodo nuevo = new Nodo(dato);
+
+            if (posicion == 0)
+            {
+                nuevo.Siguiente = _inicio;
+                _inicio = nuevo;
+            }
+            else
+            {
+                Nodo anterior = ObtenerNodo(posicion - 1)!;
+                nuevo.Siguiente = anterior.Siguiente;
+                anterior.Siguiente = nuevo;
+            }
+            _cantidad++;
+            return true;
+        }
+
+        // Elimina el nodo de una posición
+        public bool EliminarPorPosicion(int posicion)
+        {
+            if (posicion < 0 || posicion >= _cantidad)
+                return false;
+
+            if (posicion == 0)
+            {
+                _inicio = _inicio!.Siguiente;
+                if (_inicio == null)
+                    _fin = null;
+            }
+            else
+            {
+                Nodo anterior = ObtenerNodo(posicion - 1)!;
+                Nodo eliminado = anterior.Siguiente!;
+                anterior.Siguiente = eliminado.Siguiente;
+                if (eliminado == _fin)
+                    _fin = anterior;
+            }
+            _cantidad--;
+            return true;
+        }
+
+        // Elimina la primera aparición de un valor
+        public bool EliminarPorValor(int valor)
+        {
+            Nodo? anterior = null;
+            Nodo? actual = _inicio;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    if (anterior == null)
+                        _inicio = actual.Siguiente;
+                    else
+                        anterior.Siguiente = actual.Siguiente;
+
+                    if (actual == _fin)
+                        _fin = anterior;
+
+                    _cantidad--;
+                    return true;
+                }
+                anterior = actual;
+                actual = actual.Siguiente;
+            }
+            return false;
+        }
+
+        // Cambia el valor de una posición
+        public bool Cambiar(int posicion, int nuevoValor)
+        {
+            Nodo? nodo = ObtenerNodo(posicion);
+            if (nodo == null)
+                return false;
+
+            nodo.Dato = nuevoValor;
+            return true;
+        }
+
+        // Agrega valores aleatorios al final de la lista
+        public void Llenar(int cantidad, int minimo = 1, int maximo = 1000)
+        {
+            Random aleatorio = new Random();
+            for (int i = 0; i < cantidad; i++)
+                Agregar(aleatorio.Next(minimo, maximo + 1));
+        }
+
+        public override string ToString()
+        {
+            if (_inicio == null)
+                return "La lista está vacía.";
+
+            StringBuilder sb = new StringBuilder();
+            Nodo? actual = _inicio;
+
+            while (actual != null)
+            {
+                sb.Append(actual.Dato);
+                if (actual.Siguiente != null)
+                    sb.Append(" -> ");
+                actual = actual.Siguiente;
+            }
+            return sb.ToString();
+        }
+
+        // Recorre hasta una posición
+        private Nodo? ObtenerNodo(int posicion)
+        {
+            if (posicion < 0 || posicion >= _cantidad)
+                return null;
+
+            Nodo? actual = _inicio;
+            for (int i = 0; i < posicion; i++)
+                actual = actual!.Siguiente;
+
+            return actual;
+        }
+    }
+}

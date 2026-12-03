@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace EDD_ListaEnlazada
+﻿namespace EDD_ListaEnlazada
 {
     public class Nodo
     {
