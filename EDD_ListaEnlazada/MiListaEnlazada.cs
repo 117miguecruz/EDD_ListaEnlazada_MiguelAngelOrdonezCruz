@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Diagnostics;
+using System.Text;
 
 namespace EDD_ListaEnlazada
 {
@@ -128,7 +129,13 @@ namespace EDD_ListaEnlazada
                 Agregar(aleatorio.Next(minimo, maximo + 1));
         }
 
+        // ToString
         public override string ToString()
+        {
+            return ToString(" -> ");
+        }
+
+        public string ToString(string separador)
         {
             if (_inicio == null)
                 return "La lista está vacía.";
@@ -140,7 +147,7 @@ namespace EDD_ListaEnlazada
             {
                 sb.Append(actual.Dato);
                 if (actual.Siguiente != null)
-                    sb.Append(" -> ");
+                    sb.Append(separador);
                 actual = actual.Siguiente;
             }
             return sb.ToString();
@@ -180,7 +187,7 @@ namespace EDD_ListaEnlazada
             for (long i = 3; i * i <= numero; i += 2)
             {
                 if (numero % i == 0)
-                return false;
+                    return false;
             }
             return true;
         }
@@ -212,8 +219,79 @@ namespace EDD_ListaEnlazada
                     primos.Agregar(actual.Dato);
                 actual = actual.Siguiente;
             }
+            
             return primos;
+        }
 
+        // Métodos de búsqueda
+
+        // Recorre la lista nodo por nodo.
+        public int BusquedaSecuencial(int valor)
+        {
+            Nodo? actual = _inicio;
+            int posicion = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                    return posicion;
+
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return -1;
+        }
+
+        // Recorre la lista nodo por nodo ,contando las comparaciones
+        public int BusquedaSecuencialMejorada(int valor, out int comparaciones, out long nanosegundos)
+        {
+            Stopwatch cronometro = Stopwatch.StartNew();
+            comparaciones = 0;
+            int resultado = -1;
+
+            Nodo? actual = _inicio;
+            int posicion = 0;
+
+            while (actual != null)
+            {
+                comparaciones++;
+
+                if (actual.Dato == valor)
+                {
+                    resultado = posicion;
+                    break;
+                }
+
+                actual = actual.Siguiente;
+                posicion++;
+            }
+
+            cronometro.Stop();
+            nanosegundos = MedidorTiempo.ANanosegundos(cronometro.ElapsedTicks);
+            return resultado;
+        }
+
+        // Recorre toda la lista y devuelve las posiciones donde aparece el valor en una lista nueva.
+        public MiListaEnlazada BuscarTodos(int valor, out long nanosegundos)
+        {
+            Stopwatch cronometro = Stopwatch.StartNew();
+            MiListaEnlazada posiciones = new MiListaEnlazada();
+
+            Nodo? actual = _inicio;
+            int posicion = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                    posiciones.Agregar(posicion);
+
+                actual = actual.Siguiente;
+                posicion++;
+            }
+
+            cronometro.Stop();
+            nanosegundos = MedidorTiempo.ANanosegundos(cronometro.ElapsedTicks);
+            return posiciones;
         }
     }
 }
