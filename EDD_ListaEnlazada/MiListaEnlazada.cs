@@ -153,6 +153,40 @@ namespace EDD_ListaEnlazada
             return sb.ToString();
         }
 
+        // Imprime la lista en consola.
+        public void Mostrar(int limite = 100, string separador = " -> ")
+        {
+            if (_inicio == null)
+            {
+                Console.WriteLine("La lista está vacía.");
+                return;
+            }
+
+            Nodo? actual = _inicio;
+            int mostrados = 0;
+
+            while (actual != null && mostrados < limite)
+            {
+                Console.Write(actual.Dato);
+                if (actual.Siguiente != null && mostrados < limite - 1)
+                    Console.Write(separador);
+                actual = actual.Siguiente;
+                mostrados++;
+            }
+            Console.WriteLine();
+
+            if (actual != null)
+                Console.WriteLine($"... (se muestran los primeros {limite} de {_cantidad:N0} elementos)");
+        }
+
+        // Elimina todos los nodos de la lista
+        public void Vaciar()
+        {
+            _inicio = null;
+            _fin = null;
+            _cantidad = 0;
+        }
+
         // Recorre hasta una posición
         private Nodo? ObtenerNodo(int posicion)
         {
