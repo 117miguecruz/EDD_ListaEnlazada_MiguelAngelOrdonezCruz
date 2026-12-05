@@ -293,5 +293,153 @@ namespace EDD_ListaEnlazada
             nanosegundos = MedidorTiempo.ANanosegundos(cronometro.ElapsedTicks);
             return posiciones;
         }
+
+        // Métodos de ordenamiento
+
+        // Burbuja: compara pares de nodos vecinos e intercambia sus datos.
+        public void OrdenamientoBurbuja(out long nanosegundos)
+        {
+            Stopwatch cronometro = Stopwatch.StartNew();
+
+            if (_cantidad > 1)
+            {
+                Nodo? limite = null;
+                bool huboIntercambio;
+
+                do
+                {
+                    huboIntercambio = false;
+                    Nodo actual = _inicio!;
+
+                    while (actual.Siguiente != limite)
+                    {
+                        Nodo siguiente = actual.Siguiente!;
+
+                        if (actual.Dato > siguiente.Dato)
+                        {
+                            int temporal = actual.Dato;
+                            actual.Dato = siguiente.Dato;
+                            siguiente.Dato = temporal;
+                            huboIntercambio = true;
+                        }
+                        actual = siguiente;
+                    }
+                    limite = actual;
+                } while (huboIntercambio);
+            }
+
+            cronometro.Stop();
+            nanosegundos = MedidorTiempo.ANanosegundos(cronometro.ElapsedTicks);
+        }
+
+        // Selección: en cada recorrido busca el nodo con el valor mínimo de la parte sin ordenar y lo intercambia con la primera posición.
+        public void OrdenamientoSeleccion(out long nanosegundos)
+        {
+            Stopwatch cronometro = Stopwatch.StartNew();
+
+            Nodo? posicionActual = _inicio;
+
+            while (posicionActual != null)
+            {
+                Nodo minimo = posicionActual;
+                Nodo? recorrido = posicionActual.Siguiente;
+
+                while (recorrido != null)
+                {
+                    if (recorrido.Dato < minimo.Dato)
+                        minimo = recorrido;
+                    recorrido = recorrido.Siguiente;
+                }
+
+                if (minimo != posicionActual)
+                {
+                    int temporal = posicionActual.Dato;
+                    posicionActual.Dato = minimo.Dato;
+                    minimo.Dato = temporal;
+                }
+                posicionActual = posicionActual.Siguiente;
+            }
+
+            cronometro.Stop();
+            nanosegundos = MedidorTiempo.ANanosegundos(cronometro.ElapsedTicks);
+        }
+
+        // Inserción: desprende cada nodo de la lista original y lo enlaza en su posición correcta dentro de una lista ya ordenada.
+        public void OrdenamientoInsercion(out long nanosegundos)
+        {
+            Stopwatch cronometro = Stopwatch.StartNew();
+
+            Nodo? pendiente = _inicio;
+            Nodo? ordenada = null;
+            Nodo? ultimo = null;
+
+            while (pendiente != null)
+            {
+                Nodo nodo = pendiente;
+                pendiente = pendiente.Siguiente;
+                nodo.Siguiente = null;
+
+                if (ordenada == null)
+                {
+                    ordenada = nodo;
+                    ultimo = nodo;
+                }
+                else if (nodo.Dato < ordenada.Dato)
+                {
+                    nodo.Siguiente = ordenada;
+                    ordenada = nodo;
+                }
+                else if (nodo.Dato >= ultimo!.Dato)
+                {
+                    ultimo.Siguiente = nodo;
+                    ultimo = nodo;
+                }
+                else
+                {
+                    Nodo anterior = ordenada;
+                    while (anterior.Siguiente!.Dato <= nodo.Dato)
+                        anterior = anterior.Siguiente!;
+
+                    nodo.Siguiente = anterior.Siguiente;
+                    anterior.Siguiente = nodo;
+                }
+            }
+
+            _inicio = ordenada;
+            _fin = ultimo;
+
+            cronometro.Stop();
+            nanosegundos = MedidorTiempo.ANanosegundos(cronometro.ElapsedTicks);
+        }
+
+        // Auxiliares para las pruebas
+
+        // Devuelve una copia independiente de la lista
+        public MiListaEnlazada Copiar()
+        {
+            MiListaEnlazada copia = new MiListaEnlazada();
+            Nodo? actual = _inicio;
+
+            while (actual != null)
+            {
+                copia.Agregar(actual.Dato);
+                actual = actual.Siguiente;
+            }
+            return copia;
+        }
+
+        // Verifica que la lista esté en orden ascendente
+        public bool EstaOrdenada()
+        {
+            Nodo? actual = _inicio;
+
+            while (actual != null && actual.Siguiente != null)
+            {
+                if (actual.Dato > actual.Siguiente.Dato)
+                    return false;
+                actual = actual.Siguiente;
+            }
+            return true;
+        }
     }
 }
